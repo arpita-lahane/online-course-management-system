@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+
+      routes:
+        - id: User-Servise
+          uri: lb://User-Servise
+          predicates:
+            - Path=/users/**
+
+        - id: course-service
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/courses/**
+
+        - id: Enrollnment-Service
+          uri: lb://Enrollnment-Service
+          predicates:
+            - Path=/enroll/**
+            
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
